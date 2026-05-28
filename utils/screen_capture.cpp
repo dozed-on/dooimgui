@@ -124,7 +124,7 @@ bool ScreenCapture::GetFrameRaw(uint8_t* data, int timeoutMs) {
     if (FAILED(hr)) {
         return false;
     }
-
+    //add check rowPitch
     // 逐行拷贝（考虑 RowPitch 可能 != width*4）
     const uint8_t* src = static_cast<const uint8_t*>(mapped.pData);
     const int rowSize = width_ * 4;
